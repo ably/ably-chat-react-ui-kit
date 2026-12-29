@@ -11,12 +11,12 @@
 
 ## Validate website doc snippets
 
-To validate that the web documentation code snippets are accurate and up-to-date with the SDK source code, run the following prompt against a locally cloned copy of the [ably/docs](https://github.com/ably/docs) repository and this SDK repository.
+To validate that the web documentation code snippets are accurate and up-to-date with the SDK source code, run the following prompt against a local clone of ably/website, the private repository that holds the docs source in `apps/docs` (Ably staff only), and this SDK repository.
 
 > [!IMPORTANT]
 > This prompt should be run with the most powerful LLM available to you (e.g. Claude Opus, GPT-5, etc.) for the best results.
 
-Replace `{DOCS_PATH}` with the path to your local clone of the [ably/docs](https://github.com/ably/docs) repository and `{SDK_PATH}` with the path to your local clone of the [ably-chat-react-ui-kit](https://github.com/ably/ably-chat-react-ui-kit) SDK repository. Ensure both the local `ably/docs` and `ably-chat-react-ui-kit` repositories are on the `main` branch and in sync with the remote.
+Replace `{DOCS_PATH}` with the path to `apps/docs` in your local clone of ably/website and `{SDK_PATH}` with the path to your local clone of the [ably-chat-react-ui-kit](https://github.com/ably/ably-chat-react-ui-kit) SDK repository. Ensure both the local `ably/website` and `ably-chat-react-ui-kit` repositories are on the `main` branch and in sync with the remote.
 
 ```text
 Verify all `react` annotated code snippets in `.mdx` files located at `{DOCS_PATH}/src/pages/docs/chat/react-ui-kit` against the `ably-chat-react-ui-kit` source code repository at `{SDK_PATH}`. Additionally, validate the file `{DOCS_PATH}/src/pages/docs/chat/getting-started/react-ui-kit.mdx` against the same `ably-chat-react-ui-kit` repository.
@@ -71,9 +71,9 @@ Create/update a markdown report file at `chat_react_ui_kit_api_verification_repo
 3. Merge the commit into main.
 4. Tag a release using [GitHub releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release). The version needs to match the one from the commit. Use the "Generate release notes" button to add changelog notes and update as required.
 5. Ensure that the NPM Publish action has run successfully.
-6. If you've deprecated any public components or hooks, changed public interfaces, or are uncertain about the impact of your updates, run the [Validate website doc snippets](#validate-website-doc-snippets) task locally. This will verify that the `react` code snippets in the web documentation (https://github.com/ably/docs) are accurate and aligned with the current SDK source. Review the generated report and address any issues it identifies.
-7. Create a PR on the [website docs](https://github.com/ably/docs) that updates the SDK version in the setup/installation guide. Additionally, include fixes for any documentation issues identified in the previous step. Even if there are no public API changes, a PR must still be created to update the SDK version.
-8. Merge any [website docs](https://github.com/ably/docs) PRs related to the changes.
+6. If you've deprecated any public components or hooks, changed public interfaces, or are uncertain about the impact of your updates, run the [Validate website doc snippets](#validate-website-doc-snippets) task locally. This will verify that the `react` code snippets in the web documentation (`apps/docs` in ably/website) are accurate and aligned with the current SDK source. Review the generated report and address any issues it identifies.
+7. Create a PR in ably/website, under `apps/docs`, that updates the SDK version in the setup/installation guide. Additionally, include fixes for any documentation issues identified in the previous step. Even if there are no public API changes, a PR must still be created to update the SDK version.
+8. Merge any docs PRs in ably/website related to the changes.
 
 ## Development Setup
 
